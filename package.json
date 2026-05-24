@@ -1,0 +1,91 @@
+{
+  "name": "token-usage-tracker",
+  "displayName": "Claude Token Usage Tracker",
+  "description": "Track Claude Code token usage with daily/weekly/yearly statistics",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenUsage.showToday",
+        "title": "Today",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "tokenUsage.showWeek",
+        "title": "This Week",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "tokenUsage.showYear",
+        "title": "This Year",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "tokenUsage.showTotal",
+        "title": "Total by Year",
+        "icon": "$(history)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tokenUsageContainer",
+          "title": "Token Usage",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "tokenUsageContainer": [
+        {
+          "id": "tokenUsageView",
+          "name": "Statistics"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "tokenUsage.showToday",
+          "when": "view == tokenUsageView",
+          "group": "navigation"
+        },
+        {
+          "command": "tokenUsage.showWeek",
+          "when": "view == tokenUsageView",
+          "group": "navigation"
+        },
+        {
+          "command": "tokenUsage.showYear",
+          "when": "view == tokenUsageView",
+          "group": "navigation"
+        },
+        {
+          "command": "tokenUsage.showTotal",
+          "when": "view == tokenUsageView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.x",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.x"
+  }
+}
